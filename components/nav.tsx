@@ -14,6 +14,7 @@ export function Nav() {
   const libraryActive =
     pathname.startsWith("/biblioteca") || pathname.startsWith("/juegos");
   const salonActive = pathname.startsWith("/salon");
+  const aboutActive = pathname.startsWith("/acerca");
   const authActive = pathname.startsWith("/auth");
   const close = () => setOpen(false);
 
@@ -35,6 +36,9 @@ export function Nav() {
           </Link>
           <Link href="/salon" className={salonActive ? "active" : ""}>
             Salón de la Fama
+          </Link>
+          <Link href="/acerca" className={aboutActive ? "active" : ""}>
+            Acerca de
           </Link>
         </div>
         <div className="spacer"></div>
@@ -73,6 +77,9 @@ export function Nav() {
         </Link>
         <Link href="/salon" className={salonActive ? "active" : ""} onClick={close}>
           Salón de la Fama
+        </Link>
+        <Link href="/acerca" className={aboutActive ? "active" : ""} onClick={close}>
+          Acerca de
         </Link>
         <Link href="/auth" className={authActive ? "active" : ""} onClick={close}>
           {user ? "Cuenta" : "Iniciar Sesión"}
